@@ -1,0 +1,114 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 与信の総額
+  en: Total credit
+description:
+  ja: |-
+    家計・企業・政府が借りている額です。1 行が 1 か国の 1 四半期末の 1 種類の値です。
+
+    - 国を並べるときは、borrower・lender・valuation・measure・adjustment をそれぞれ 1 つに絞ってください
+    - 民間の与信は、valuation が market、adjustment が break_adjusted の行を使うと、つながった系列になります
+    - billion_domestic_currency は、その国の通貨の 10 億単位です
+  en: |-
+    Credit to households, corporations and governments. Each row is one end-of-quarter value of one kind for one economy.
+
+    - To compare economies, filter borrower, lender, valuation, measure and adjustment to one value each
+    - For private credit, the rows with market valuation and break_adjusted give a continuous series
+    - billion_domestic_currency is in billions of the domestic currency
+primary_key: [area_code, borrower, lender, valuation, measure, adjustment, frequency, period_start]
+sources: [total-credit]
+columns:
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Area code
+    description:
+      ja: "BIS のコード。国は 2 文字の英字で、ユーロ圏は XM。国の集まりは 5R（先進国・地域）、4T（新興国・地域）など"
+      en: "BIS code. Countries use two letters and the euro area is XM. Groups of economies include 5R (advanced economies) and 4T (emerging market economies)"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Area name
+    description:
+      ja: "BIS の英語の名前"
+      en: "English name used by the BIS"
+    dimension: categorical
+  - name: iso2_code
+    title:
+      ja: 国コード（2 文字）
+      en: Two-letter country code
+    description:
+      ja: "ISO 3166-1 alpha-2 の 2 文字コード。ユーロ圏など国の集まりは空。AN は廃止されたオランダ領アンティル"
+      en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
+    dimension: categorical
+    entity: country
+  - name: borrower
+    title:
+      ja: 借り手
+      en: Borrower
+    description:
+      ja: "private_non_financial は民間の非金融部門、households は家計（非営利団体を含む）、non_financial_corporations は非金融法人、general_government は一般政府、non_financial はこれらの合計"
+      en: "private_non_financial is the private non-financial sector, households includes non-profit institutions serving households, and non_financial_corporations is non-financial corporations, general_government is general government, and non_financial is all of these"
+    dimension: categorical
+  - name: lender
+    title:
+      ja: 貸し手
+      en: Lender
+    description:
+      ja: "all_sectors はすべての部門、domestic_banks は国内の銀行"
+      en: "all_sectors or domestic_banks"
+    dimension: categorical
+  - name: valuation
+    title:
+      ja: 評価の方法
+      en: Valuation
+    description:
+      ja: "market は市場価格、nominal は額面"
+      en: "market value or nominal value"
+    dimension: categorical
+  - name: measure
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: "percent_of_gdp は GDP 比（%）、percent_of_gdp_ppp は国の集まりを購買力平価で合算した GDP 比（%）、billion_us_dollars は 10 億米ドル、billion_domestic_currency は自国通貨の 10 億"
+      en: "percent_of_gdp, percent_of_gdp_ppp (groups aggregated at PPP exchange rates), billion_us_dollars or billion_domestic_currency"
+    dimension: categorical
+  - name: currency_code
+    title:
+      ja: 通貨コード
+      en: Currency code
+    description:
+      ja: "ISO 4217 の 3 文字コード。GDP 比の行は空"
+      en: "ISO 4217 three-letter code. Empty for shares of GDP"
+    dimension: categorical
+  - name: adjustment
+    title:
+      ja: 断絶の調整
+      en: Break adjustment
+    description:
+      ja: "break_adjusted は統計の作り方が変わった所をつないだ値、unadjusted は公表されたままの値"
+      en: "break_adjusted joins the series where the source changed; unadjusted leaves it as published"
+    dimension: categorical
+  - name: frequency
+    title:
+      ja: 周期
+      en: Frequency
+    description:
+      ja: "quarterly（四半期）だけ"
+      en: "Always quarterly"
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期間の初日
+      en: Start of period
+    description:
+      ja: "月・四半期・年の値は、その期間の最初の日"
+      en: "First day of the month, quarter or year"
+  - name: value
+    title:
+      ja: 値
+      en: Value
+metrics:
+  - {name: value, expr: value}

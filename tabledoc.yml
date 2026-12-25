@@ -1,0 +1,80 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: bis
+title:
+  ja: 国際決済銀行（BIS）の政策金利・為替・住宅価格・与信の統計
+  en: BIS statistics on policy rates, exchange rates, property prices and credit
+description:
+  ja: |-
+    [国際決済銀行（BIS）](https://data.bis.org/)が各国の中央銀行などから集めた統計です。政策金利、対米ドルの為替レート、実効為替レート、住宅価格、消費者物価、家計・企業・政府への与信、返済負担の割合が入っています。どの国も同じ項目名なので、国どうしを並べて比べられます。
+
+    国は `iso2_code`（ISO 3166-1 の 2 文字コード）で、ほかの統計と結合できます。値は BIS が公表したものを変えずに収録しています。引用するときは、出典として BIS を書いてください。
+
+    日本語の題名と説明は BIS の公式の翻訳ではありません。BIS は、このデータセットの作成と内容に関わっていません。
+  en: |-
+    Statistics that the [Bank for International Settlements (BIS)](https://data.bis.org/) compiles from central banks and other national sources: policy rates, US dollar exchange rates, effective exchange rates, residential property prices, consumer prices, credit to households, corporations and governments, and debt service ratios. Every economy uses the same field names, so countries can be compared side by side.
+
+    Join with other statistics on `iso2_code` (ISO 3166-1 alpha-2). Values are published by the BIS and included unchanged. Cite the BIS as the source.
+
+    Japanese titles and descriptions are not official BIS translations. The BIS did not produce or review this dataset.
+topics:
+  - 国際比較
+  - 海外
+  - 金融
+  - 政策金利
+  - 為替
+  - 住宅価格
+  - 消費者物価指数
+  - 与信
+  - BIS
+language: ja
+spatial_coverage: ["001"]
+
+licenses:
+  - id: bis-terms
+    title: BIS Terms of permitted use of BIS statistics
+    url: https://data.bis.org/help/legal
+    commercial_use: true
+    share_alike: false
+    attribution_required: true
+
+sources:
+  - id: policy-rates
+    title: BIS Data Portal, Central bank policy rates
+    url: https://data.bis.org/topics/CBPOL
+  - id: us-dollar-exchange-rates
+    title: BIS Data Portal, US dollar exchange rates
+    url: https://data.bis.org/topics/XRU
+  - id: effective-exchange-rates
+    title: BIS Data Portal, Effective exchange rates
+    url: https://data.bis.org/topics/EER
+  - id: residential-property-prices
+    title: BIS Data Portal, Residential property prices
+    url: https://data.bis.org/topics/RPP
+  - id: consumer-prices
+    title: BIS Data Portal, Consumer prices
+    url: https://data.bis.org/topics/CPI
+  - id: total-credit
+    title: BIS Data Portal, Total credit
+    url: https://data.bis.org/topics/TOTAL_CREDIT
+  - id: credit-to-gdp-gaps
+    title: BIS Data Portal, Credit-to-GDP gaps
+    url: https://data.bis.org/topics/CREDIT_GAPS
+  - id: debt-service-ratios
+    title: BIS Data Portal, Debt service ratios
+    url: https://data.bis.org/topics/DSR
+  - id: policy-rate-definitions
+    title: BIS Data Portal, Policy rate definitions
+    url: https://data.bis.org/topics/CBPOL
+
+contributors:
+  - id: bis
+    title: Bank for International Settlements
+    url: https://www.bis.org/
+    roles: [rightsHolder]
+
+update_frequency: weekly
+schemas:
+  - name: statistics
+    title:
+      ja: 統計
+      en: Statistics

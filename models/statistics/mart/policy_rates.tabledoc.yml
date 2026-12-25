@@ -1,0 +1,66 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 政策金利
+  en: Central bank policy rates
+description:
+  ja: |-
+    中央銀行の政策金利です。1 行が 1 か国の 1 日か 1 か月です。
+
+    - どの金利を政策金利とみなすかは国と時期で違います。policy_rate_definitions で確かめてください
+    - ユーロ圏の国の値は、多くが 1998 年までです。1999 年からは area_code が XM の行を使ってください
+    - 米国は、誘導目標の幅の中央の値です
+  en: |-
+    Central bank policy rates. Each row is one day or one month for one country.
+
+    - Which rate counts as the policy rate differs by country and period. Check policy_rate_definitions
+    - Most euro area countries end in 1998. From 1999, use the rows where area_code is XM
+    - For the United States, the value is the midpoint of the target range
+primary_key: [area_code, frequency, period_start]
+sources: [policy-rates]
+columns:
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Area code
+    description:
+      ja: "BIS のコード。国は 2 文字の英字で、ユーロ圏は XM。国の集まりは 5R（先進国・地域）、4T（新興国・地域）など"
+      en: "BIS code. Countries use two letters and the euro area is XM. Groups of economies include 5R (advanced economies) and 4T (emerging market economies)"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Area name
+    description:
+      ja: "BIS の英語の名前"
+      en: "English name used by the BIS"
+    dimension: categorical
+  - name: iso2_code
+    title:
+      ja: 国コード（2 文字）
+      en: Two-letter country code
+    description:
+      ja: "ISO 3166-1 alpha-2 の 2 文字コード。ユーロ圏など国の集まりは空。AN は廃止されたオランダ領アンティル"
+      en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
+    dimension: categorical
+    entity: country
+  - name: frequency
+    title:
+      ja: 周期
+      en: Frequency
+    description:
+      ja: "daily は日、monthly は月"
+      en: "daily or monthly"
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期間の初日
+      en: Start of period
+    description:
+      ja: "月・四半期・年の値は、その期間の最初の日"
+      en: "First day of the month, quarter or year"
+  - name: value
+    title:
+      ja: 政策金利（年率 %）
+      en: Policy rate (percent per year)
+metrics:
+  - {name: value, expr: value}

@@ -1,0 +1,80 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 実効為替レート
+  en: Effective exchange rates
+description:
+  ja: |-
+    貿易の相手国の通貨に対する、その国の通貨の総合的な価値の指数です。1 行が 1 か国の 1 時期です。
+
+    - 2020 年の平均が 100 です。値が大きいほど、その国の通貨は高くなります
+    - 実質（real）は、物価の違いを除いた値で、月の値だけです
+  en: |-
+    Index of the overall value of a currency against those of its trading partners. Each row is one period of one economy.
+
+    - The 2020 average is 100. A higher value means a stronger currency
+    - real is adjusted for differences in consumer prices and is monthly only
+primary_key: [area_code, price_type, basket, frequency, period_start]
+sources: [effective-exchange-rates]
+columns:
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Area code
+    description:
+      ja: "BIS のコード。国は 2 文字の英字で、ユーロ圏は XM。国の集まりは 5R（先進国・地域）、4T（新興国・地域）など"
+      en: "BIS code. Countries use two letters and the euro area is XM. Groups of economies include 5R (advanced economies) and 4T (emerging market economies)"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Area name
+    description:
+      ja: "BIS の英語の名前"
+      en: "English name used by the BIS"
+    dimension: categorical
+  - name: iso2_code
+    title:
+      ja: 国コード（2 文字）
+      en: Two-letter country code
+    description:
+      ja: "ISO 3166-1 alpha-2 の 2 文字コード。ユーロ圏など国の集まりは空。AN は廃止されたオランダ領アンティル"
+      en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
+    dimension: categorical
+    entity: country
+  - name: price_type
+    title:
+      ja: 名目・実質
+      en: Nominal or real
+    description:
+      ja: "nominal は名目、real は物価の違いを除いた実質"
+      en: "nominal, or real after adjusting for consumer prices"
+    dimension: categorical
+  - name: basket
+    title:
+      ja: 相手国の範囲
+      en: Basket
+    description:
+      ja: "broad は 64 の国・地域、narrow は 27 の国・地域"
+      en: "broad covers 64 economies and narrow covers 27"
+    dimension: categorical
+  - name: frequency
+    title:
+      ja: 周期
+      en: Frequency
+    description:
+      ja: "daily は日、monthly は月"
+      en: "daily or monthly"
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期間の初日
+      en: Start of period
+    description:
+      ja: "月・四半期・年の値は、その期間の最初の日"
+      en: "First day of the month, quarter or year"
+  - name: value
+    title:
+      ja: 指数（2020 年 = 100）
+      en: Index (2020 = 100)
+metrics:
+  - {name: value, expr: value}

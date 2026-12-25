@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 与信の対 GDP 比のギャップ
+  en: Credit-to-GDP gaps
+description:
+  ja: |-
+    民間の非金融部門への与信の GDP 比と、その長期の傾向、傾向からの差です。1 行が 1 か国の 1 四半期末です。
+
+    - gap は actual から trend を引いた値です。大きいほど、与信が長期の傾向より膨らんでいます
+  en: |-
+    Credit to the private non-financial sector as a share of GDP, its long-run trend, and the gap between them. Each row is one end of quarter for one economy.
+
+    - gap is actual minus trend. A higher value means credit has grown faster than its long-run trend
+primary_key: [area_code, measure, frequency, period_start]
+sources: [credit-to-gdp-gaps]
+columns:
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Area code
+    description:
+      ja: "BIS のコード。国は 2 文字の英字で、ユーロ圏は XM。国の集まりは 5R（先進国・地域）、4T（新興国・地域）など"
+      en: "BIS code. Countries use two letters and the euro area is XM. Groups of economies include 5R (advanced economies) and 4T (emerging market economies)"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Area name
+    description:
+      ja: "BIS の英語の名前"
+      en: "English name used by the BIS"
+    dimension: categorical
+  - name: iso2_code
+    title:
+      ja: 国コード（2 文字）
+      en: Two-letter country code
+    description:
+      ja: "ISO 3166-1 alpha-2 の 2 文字コード。ユーロ圏など国の集まりは空。AN は廃止されたオランダ領アンティル"
+      en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
+    dimension: categorical
+    entity: country
+  - name: measure
+    title:
+      ja: 値の種類
+      en: Measure
+    description:
+      ja: "actual は実際の比率、trend は長期の傾向、gap は actual と trend の差"
+      en: "actual ratio, long-run trend, or the gap between them"
+    dimension: categorical
+  - name: frequency
+    title:
+      ja: 周期
+      en: Frequency
+    description:
+      ja: "quarterly（四半期）だけ"
+      en: "Always quarterly"
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期間の初日
+      en: Start of period
+    description:
+      ja: "月・四半期・年の値は、その期間の最初の日"
+      en: "First day of the month, quarter or year"
+  - name: value
+    title:
+      ja: GDP 比（%）
+      en: Percent of GDP
+    description:
+      ja: "gap は % ポイント"
+      en: "gap is in percentage points"
+metrics:
+  - {name: value, expr: value}

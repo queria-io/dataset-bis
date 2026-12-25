@@ -1,0 +1,59 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 政策金利の定義
+  en: Policy rate definitions
+description:
+  ja: |-
+    policy_rates が国ごとにどの金利を使っているかの説明です。1 行が 1 か国です。
+
+    - 説明は BIS の英語の文のままです
+  en: |-
+    Explains which rate policy_rates uses for each country. Each row is one country.
+
+    - The text is the original English from the BIS
+primary_key: [area_code]
+sources: [policy-rate-definitions]
+columns:
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Area code
+    description:
+      ja: "BIS のコード。国は 2 文字の英字で、ユーロ圏は XM。国の集まりは 5R（先進国・地域）、4T（新興国・地域）など"
+      en: "BIS code. Countries use two letters and the euro area is XM. Groups of economies include 5R (advanced economies) and 4T (emerging market economies)"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Area name
+    description:
+      ja: "BIS の英語の名前"
+      en: "English name used by the BIS"
+    dimension: categorical
+  - name: iso2_code
+    title:
+      ja: 国コード（2 文字）
+      en: Two-letter country code
+    description:
+      ja: "ISO 3166-1 alpha-2 の 2 文字コード。ユーロ圏など国の集まりは空。AN は廃止されたオランダ領アンティル"
+      en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
+    dimension: categorical
+    entity: country
+  - name: source_name
+    title:
+      ja: 公表した機関
+      en: Publisher
+  - name: definition
+    title:
+      ja: どの金利を使うか
+      en: Rate used
+    description:
+      ja: "時期ごとに、どの金利を使ったか"
+      en: "Which rate is used for each period"
+  - name: notes
+    title:
+      ja: 補足
+      en: Notes
+    description:
+      ja: "系列が途切れる所などの説明"
+      en: "Notes on breaks in the series"

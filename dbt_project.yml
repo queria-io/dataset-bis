@@ -1,0 +1,25 @@
+name: "bis"
+version: "1.0.0"
+
+profile: "bis"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+vars:
+  public_names: true
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  bis:
+    +database: bis
+    +materialized: table
+    statistics:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

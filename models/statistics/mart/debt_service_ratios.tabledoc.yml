@@ -1,0 +1,70 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 債務の返済負担の割合
+  en: Debt service ratios
+description:
+  ja: |-
+    所得のうち、借り入れの元本と利息の返済に充てる割合です。1 行が 1 か国の 1 四半期です。
+
+    - 国によって統計の作り方が違うので、水準より、その国の過去の平均との差で比べてください
+  en: |-
+    Share of income used to pay interest and principal on debt. Each row is one quarter for one economy.
+
+    - Methods differ by country, so compare each economy with its own past average rather than comparing levels
+primary_key: [area_code, borrower, frequency, period_start]
+sources: [debt-service-ratios]
+columns:
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Area code
+    description:
+      ja: "BIS のコード。国は 2 文字の英字で、ユーロ圏は XM。国の集まりは 5R（先進国・地域）、4T（新興国・地域）など"
+      en: "BIS code. Countries use two letters and the euro area is XM. Groups of economies include 5R (advanced economies) and 4T (emerging market economies)"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Area name
+    description:
+      ja: "BIS の英語の名前"
+      en: "English name used by the BIS"
+    dimension: categorical
+  - name: iso2_code
+    title:
+      ja: 国コード（2 文字）
+      en: Two-letter country code
+    description:
+      ja: "ISO 3166-1 alpha-2 の 2 文字コード。ユーロ圏など国の集まりは空。AN は廃止されたオランダ領アンティル"
+      en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
+    dimension: categorical
+    entity: country
+  - name: borrower
+    title:
+      ja: 借り手
+      en: Borrower
+    description:
+      ja: "private_non_financial は民間の非金融部門、households は家計（非営利団体を含む）、non_financial_corporations は非金融法人"
+      en: "private_non_financial is the private non-financial sector, households includes non-profit institutions serving households, and non_financial_corporations is non-financial corporations"
+    dimension: categorical
+  - name: frequency
+    title:
+      ja: 周期
+      en: Frequency
+    description:
+      ja: "quarterly（四半期）だけ"
+      en: "Always quarterly"
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期間の初日
+      en: Start of period
+    description:
+      ja: "月・四半期・年の値は、その期間の最初の日"
+      en: "First day of the month, quarter or year"
+  - name: value
+    title:
+      ja: 返済負担の割合（%）
+      en: Debt service ratio (percent)
+metrics:
+  - {name: value, expr: value}

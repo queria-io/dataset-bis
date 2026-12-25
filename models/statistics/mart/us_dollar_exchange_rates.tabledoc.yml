@@ -1,0 +1,88 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 対米ドルの為替レート
+  en: US dollar exchange rates
+description:
+  ja: |-
+    1 米ドルに当たる各国の通貨の額です。1 行が 1 つの通貨の 1 時期です。
+
+    - 値が大きいほど、その国の通貨は安くなります
+    - ユーロを導入した国の、導入より前の値は、多くがユーロに換算されています。サンマリノだけは、1998 年までの値が元のリラのままです
+    - currency_code は系列全体の名前です。通貨の単位を切り下げた時期の前後で、値がつながらない国があります。ベネズエラ（2018〜2021 年）、ジンバブエ（2008 年と 2019 年）、北マケドニア（1993 年）、ラオス（1976 年と 1979 年）などです
+    - モーリタニアは 2018 年より前の単位（1 対 10）、サントメ・プリンシペは 2018 年より前の単位（1 対 1,000）のままです
+    - 公定の相場と市場の相場が離れている国では、どちらを使うかで世界銀行などの値と違います。シリアとイエメンが当たります
+    - collection を average か end_of_period に絞ってください。日の値は average だけです
+  en: |-
+    Units of each currency per US dollar. Each row is one period of one currency.
+
+    - A higher value means a weaker currency
+    - For countries that adopted the euro, most earlier values are converted to euros. San Marino is an exception: values up to 1998 are in lire
+    - currency_code names the series as a whole. Some series do not connect across a redenomination, including Venezuela (2018-2021), Zimbabwe (2008 and 2019), North Macedonia (1993) and Laos (1976 and 1979)
+    - Mauritania and Sao Tome and Principe remain in the units used before 2018 (10 to 1 and 1,000 to 1)
+    - Where official and market rates differ, values can differ from the World Bank and others. This applies to Syria and Yemen
+    - Filter collection to average or end_of_period. Daily values are always average
+primary_key: [area_code, currency_code, frequency, collection, period_start]
+sources: [us-dollar-exchange-rates]
+columns:
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Area code
+    description:
+      ja: "BIS のコード。国は 2 文字の英字で、ユーロ圏は XM。国の集まりは 5R（先進国・地域）、4T（新興国・地域）など"
+      en: "BIS code. Countries use two letters and the euro area is XM. Groups of economies include 5R (advanced economies) and 4T (emerging market economies)"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Area name
+    description:
+      ja: "BIS の英語の名前"
+      en: "English name used by the BIS"
+    dimension: categorical
+  - name: iso2_code
+    title:
+      ja: 国コード（2 文字）
+      en: Two-letter country code
+    description:
+      ja: "ISO 3166-1 alpha-2 の 2 文字コード。ユーロ圏など国の集まりは空。AN は廃止されたオランダ領アンティル"
+      en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
+    dimension: categorical
+    entity: country
+  - name: currency_code
+    title:
+      ja: 通貨コード
+      en: Currency code
+    description:
+      ja: "ISO 4217 の 3 文字コード"
+      en: "ISO 4217 three-letter code"
+    dimension: categorical
+  - name: frequency
+    title:
+      ja: 周期
+      en: Frequency
+    description:
+      ja: "daily は日、monthly は月、quarterly は四半期、annual は年"
+      en: "daily, monthly, quarterly or annual"
+    dimension: categorical
+  - name: collection
+    title:
+      ja: 値の取り方
+      en: Collection
+    description:
+      ja: "average は期間の平均、end_of_period は期末"
+      en: "average over the period or end_of_period"
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期間の初日
+      en: Start of period
+    description:
+      ja: "月・四半期・年の値は、その期間の最初の日"
+      en: "First day of the month, quarter or year"
+  - name: value
+    title:
+      ja: 1 米ドル当たりの額
+      en: Currency units per US dollar
+metrics:
+  - {name: value, expr: value}

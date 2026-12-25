@@ -1,0 +1,84 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 住宅価格
+  en: Residential property prices
+description:
+  ja: |-
+    住宅価格の指数と前年比です。1 行が 1 か国の 1 四半期です。
+
+    - 対象の住宅や地域は国と時期で違います。水準ではなく伸び率で比べてください。OECD の実質住宅価格とも、対象の住宅と、割り引く物価が違うので一致しません
+    - 中国は、2015 年までが 70 都市の新築、2016 年からが 70 都市の中古の価格です。国ごとの対象は[BIS の説明資料](https://www.bis.org/statistics/pp_selected_documentation.pdf)にあります
+    - measure が index は 2010 年の平均が 100、year_on_year_percent は前年同期比（%）です
+    - 実質（real）は、消費者物価の上昇を除いた値です
+  en: |-
+    Residential property price indexes and year-on-year changes. Each row is one quarter for one economy.
+
+    - The dwellings and areas covered differ by country and period. Compare growth rates, not levels. Values also differ from OECD real house prices, which use other coverage and another deflator
+    - China covers new dwellings in 70 cities up to 2015 and existing dwellings in 70 cities from 2016. The [BIS documentation](https://www.bis.org/statistics/pp_selected_documentation.pdf) lists the coverage of each country
+    - measure is index (2010 = 100) or year_on_year_percent
+    - real is deflated by consumer prices
+primary_key: [area_code, price_type, measure, frequency, period_start]
+sources: [residential-property-prices]
+columns:
+  - name: area_code
+    title:
+      ja: 国・地域コード
+      en: Area code
+    description:
+      ja: "BIS のコード。国は 2 文字の英字で、ユーロ圏は XM。国の集まりは 5R（先進国・地域）、4T（新興国・地域）など"
+      en: "BIS code. Countries use two letters and the euro area is XM. Groups of economies include 5R (advanced economies) and 4T (emerging market economies)"
+    dimension: categorical
+  - name: area_name
+    title:
+      ja: 国・地域の名前
+      en: Area name
+    description:
+      ja: "BIS の英語の名前"
+      en: "English name used by the BIS"
+    dimension: categorical
+  - name: iso2_code
+    title:
+      ja: 国コード（2 文字）
+      en: Two-letter country code
+    description:
+      ja: "ISO 3166-1 alpha-2 の 2 文字コード。ユーロ圏など国の集まりは空。AN は廃止されたオランダ領アンティル"
+      en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
+    dimension: categorical
+    entity: country
+  - name: price_type
+    title:
+      ja: 名目・実質
+      en: Nominal or real
+    description:
+      ja: "nominal は名目、real は消費者物価の上昇を除いた実質"
+      en: "nominal, or real after deflating by consumer prices"
+    dimension: categorical
+  - name: measure
+    title:
+      ja: 値の種類
+      en: Measure
+    description:
+      ja: "index は指数（2010 年 = 100）、year_on_year_percent は前年同期比（%）"
+      en: "index (2010 = 100) or year_on_year_percent"
+    dimension: categorical
+  - name: frequency
+    title:
+      ja: 周期
+      en: Frequency
+    description:
+      ja: "quarterly（四半期）だけ"
+      en: "Always quarterly"
+    dimension: categorical
+  - name: period_start
+    title:
+      ja: 期間の初日
+      en: Start of period
+    description:
+      ja: "月・四半期・年の値は、その期間の最初の日"
+      en: "First day of the month, quarter or year"
+  - name: value
+    title:
+      ja: 値
+      en: Value
+metrics:
+  - {name: value, expr: value}
