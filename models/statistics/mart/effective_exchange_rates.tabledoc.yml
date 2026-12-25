@@ -76,5 +76,3 @@ columns:
     title:
       ja: 指数（2020 年 = 100）
       en: Index (2020 = 100)
-metrics:
-  - {name: value, expr: value}
