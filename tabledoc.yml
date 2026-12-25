@@ -9,11 +9,15 @@ description:
 
     国は `iso2_code`（ISO 3166-1 の 2 文字コード）で、ほかの統計と結合できます。値は BIS が公表したものを変えずに収録しています。引用するときは、出典として BIS を書いてください。
 
+    利用条件に、料金についての決まりがあります。BIS の統計を商用の製品や出版物に含めるとき、それを理由に利用者へ追加の料金を求めることはできません。くわしくは [BIS の利用条件](https://data.bis.org/help/legal)を読んでください。
+
     日本語の題名と説明は BIS の公式の翻訳ではありません。BIS は、このデータセットの作成と内容に関わっていません。
   en: |-
     Statistics that the [Bank for International Settlements (BIS)](https://data.bis.org/) compiles from central banks and other national sources: policy rates, US dollar exchange rates, effective exchange rates, residential property prices, consumer prices, credit to households, corporations and governments, and debt service ratios. Every economy uses the same field names, so countries can be compared side by side.
 
     Join with other statistics on `iso2_code` (ISO 3166-1 alpha-2). Values are published by the BIS and included unchanged. Cite the BIS as the source.
+
+    The terms of use include a rule on pricing. If you include BIS statistics in a commercial product or publication, doing so must not lead to an extra charge for its users. See the [BIS terms](https://data.bis.org/help/legal).
 
     Japanese titles and descriptions are not official BIS translations. The BIS did not produce or review this dataset.
 topics:
