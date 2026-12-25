@@ -62,5 +62,3 @@ columns:
     title:
       ja: 政策金利（年率 %）
       en: Policy rate (percent per year)
-metrics:
-  - {name: value, expr: value}

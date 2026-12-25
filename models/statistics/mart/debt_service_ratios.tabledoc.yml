@@ -66,5 +66,3 @@ columns:
     title:
       ja: 返済負担の割合（%）
       en: Debt service ratio (percent)
-metrics:
-  - {name: value, expr: value}

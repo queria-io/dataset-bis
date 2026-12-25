@@ -84,5 +84,3 @@ columns:
     title:
       ja: 1 米ドル当たりの額
       en: Currency units per US dollar
-metrics:
-  - {name: value, expr: value}

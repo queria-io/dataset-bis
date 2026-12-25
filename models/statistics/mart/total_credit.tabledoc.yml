@@ -110,5 +110,3 @@ columns:
     title:
       ja: 値
       en: Value
-metrics:
-  - {name: value, expr: value}

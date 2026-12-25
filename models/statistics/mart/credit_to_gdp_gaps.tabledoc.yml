@@ -69,5 +69,3 @@ columns:
     description:
       ja: "gap は % ポイント"
       en: "gap is in percentage points"
-metrics:
-  - {name: value, expr: value}
