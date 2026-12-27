@@ -42,3 +42,7 @@ ORDER BY rate DESC;
 - 出典: Bank for International Settlements, BIS Data Portal。引用するときは、統計の名前と URL、参照した日を書きます
 - 利用条件は [BIS の利用条件](https://data.bis.org/help/legal)に従います。BIS の統計を商用の製品に含めるときは、それを理由に利用者へ追加の料金を求められません
 - 値と英語の名前は BIS が公表したものを変えずに収録しています。日本語の題名と説明は BIS の公式の翻訳ではありません
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
