@@ -21,15 +21,26 @@ description:
 
     Japanese titles and descriptions are not official BIS translations. The BIS did not produce or review this dataset.
 topics:
-  - 国際比較
-  - 海外
-  - 金融
-  - 政策金利
-  - 為替
-  - 住宅価格
-  - 消費者物価指数
-  - 与信
-  - BIS
+  ja:
+    - 国際比較
+    - 海外
+    - 金融
+    - 政策金利
+    - 為替
+    - 住宅価格
+    - 消費者物価指数
+    - 与信
+    - BIS
+  en:
+    - international comparison
+    - overseas
+    - finance
+    - policy rates
+    - exchange rates
+    - house prices
+    - consumer price index
+    - credit
+    - BIS
 language: ja
 spatial_coverage: ["001"]
 
