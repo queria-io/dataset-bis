@@ -1,20 +1,19 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statistics.debt_service_ratios
 title:
-  ja: 実効為替レート
-  en: Effective exchange rates
+  ja: 債務の返済負担の割合
+  en: Debt service ratios
 description:
   ja: |-
-    貿易の相手国の通貨に対する、その国の通貨の総合的な価値の指数です。1 行が 1 か国の 1 時期です。
+    所得のうち、借り入れの元本と利息の返済に充てる割合です。1 行が 1 か国の 1 四半期です。
 
-    - 2020 年の平均が 100 です。値が大きいほど、その国の通貨は高くなります
-    - 実質（real）は、物価の違いを除いた値で、月の値だけです
+    - 国によって統計の作り方が違うので、水準より、その国の過去の平均との差で比べてください
   en: |-
-    Index of the overall value of a currency against those of its trading partners. Each row is one period of one economy.
+    Share of income used to pay interest and principal on debt. Each row is one quarter for one economy.
 
-    - The 2020 average is 100. A higher value means a stronger currency
-    - real is adjusted for differences in consumer prices and is monthly only
-primary_key: [area_code, price_type, basket, frequency, period_start]
-sources: [effective-exchange-rates]
+    - Methods differ by country, so compare each economy with its own past average rather than comparing levels
+primary_key: [area_code, borrower, frequency, period_start]
+sources: [debt-service-ratios]
 columns:
   - name: area_code
     title:
@@ -41,29 +40,21 @@ columns:
       en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
     dimension: categorical
     entity: country
-  - name: price_type
+  - name: borrower
     title:
-      ja: 名目・実質
-      en: Nominal or real
+      ja: 借り手
+      en: Borrower
     description:
-      ja: "nominal は名目、real は物価の違いを除いた実質"
-      en: "nominal, or real after adjusting for consumer prices"
-    dimension: categorical
-  - name: basket
-    title:
-      ja: 相手国の範囲
-      en: Basket
-    description:
-      ja: "broad は 64 の国・地域、narrow は 27 の国・地域"
-      en: "broad covers 64 economies and narrow covers 27"
+      ja: "private_non_financial は民間の非金融部門、households は家計（非営利団体を含む）、non_financial_corporations は非金融法人"
+      en: "private_non_financial is the private non-financial sector, households includes non-profit institutions serving households, and non_financial_corporations is non-financial corporations"
     dimension: categorical
   - name: frequency
     title:
       ja: 周期
       en: Frequency
     description:
-      ja: "daily は日、monthly は月"
-      en: "daily or monthly"
+      ja: "quarterly（四半期）だけ"
+      en: "Always quarterly"
     dimension: categorical
   - name: period_start
     title:
@@ -74,5 +65,5 @@ columns:
       en: "First day of the month, quarter or year"
   - name: value
     title:
-      ja: 指数（2020 年 = 100）
-      en: Index (2020 = 100)
+      ja: 返済負担の割合（%）
+      en: Debt service ratio (percent)

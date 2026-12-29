@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statistics.policy_rate_definitions
 title:
   ja: 政策金利の定義
   en: Policy rate definitions

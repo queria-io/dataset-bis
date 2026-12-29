@@ -1,22 +1,21 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statistics.effective_exchange_rates
 title:
-  ja: 政策金利
-  en: Central bank policy rates
+  ja: 実効為替レート
+  en: Effective exchange rates
 description:
   ja: |-
-    中央銀行の政策金利です。1 行が 1 か国の 1 日か 1 か月です。
+    貿易の相手国の通貨に対する、その国の通貨の総合的な価値の指数です。1 行が 1 か国の 1 時期です。
 
-    - どの金利を政策金利とみなすかは国と時期で違います。policy_rate_definitions で確かめてください
-    - ユーロ圏の国の値は、多くが 1998 年までです。1999 年からは area_code が XM の行を使ってください
-    - 米国は、誘導目標の幅の中央の値です
+    - 2020 年の平均が 100 です。値が大きいほど、その国の通貨は高くなります
+    - 実質（real）は、物価の違いを除いた値で、月の値だけです
   en: |-
-    Central bank policy rates. Each row is one day or one month for one country.
+    Index of the overall value of a currency against those of its trading partners. Each row is one period of one economy.
 
-    - Which rate counts as the policy rate differs by country and period. Check policy_rate_definitions
-    - Most euro area countries end in 1998. From 1999, use the rows where area_code is XM
-    - For the United States, the value is the midpoint of the target range
-primary_key: [area_code, frequency, period_start]
-sources: [policy-rates]
+    - The 2020 average is 100. A higher value means a stronger currency
+    - real is adjusted for differences in consumer prices and is monthly only
+primary_key: [area_code, price_type, basket, frequency, period_start]
+sources: [effective-exchange-rates]
 columns:
   - name: area_code
     title:
@@ -43,6 +42,22 @@ columns:
       en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
     dimension: categorical
     entity: country
+  - name: price_type
+    title:
+      ja: 名目・実質
+      en: Nominal or real
+    description:
+      ja: "nominal は名目、real は物価の違いを除いた実質"
+      en: "nominal, or real after adjusting for consumer prices"
+    dimension: categorical
+  - name: basket
+    title:
+      ja: 相手国の範囲
+      en: Basket
+    description:
+      ja: "broad は 64 の国・地域、narrow は 27 の国・地域"
+      en: "broad covers 64 economies and narrow covers 27"
+    dimension: categorical
   - name: frequency
     title:
       ja: 周期
@@ -60,5 +75,5 @@ columns:
       en: "First day of the month, quarter or year"
   - name: value
     title:
-      ja: 政策金利（年率 %）
-      en: Policy rate (percent per year)
+      ja: 指数（2020 年 = 100）
+      en: Index (2020 = 100)
