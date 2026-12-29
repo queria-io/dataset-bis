@@ -1,24 +1,25 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statistics.consumer_prices
 title:
-  ja: 住宅価格
-  en: Residential property prices
+  ja: 消費者物価
+  en: Consumer prices
 description:
   ja: |-
-    住宅価格の指数と前年比です。1 行が 1 か国の 1 四半期です。
+    消費者物価の指数と前年比です。1 行が 1 か国の 1 か月か 1 年です。
 
-    - 対象の住宅や地域は国と時期で違います。水準ではなく伸び率で比べてください。OECD の実質住宅価格とも、対象の住宅と、割り引く物価が違うので一致しません
-    - 中国は、2015 年までが 70 都市の新築、2016 年からが 70 都市の中古の価格です。国ごとの対象は[BIS の説明資料](https://www.bis.org/statistics/pp_selected_documentation.pdf)にあります
+    - BIS が各国の統計局などの系列をつないだものです。古い時期は、地域や品目の限られた指数や小売物価指数などで補っています
+    - インドの 2012 年 12 月までの値は卸売物価指数です。消費者物価の上昇率とは大きく違う年があります
+    - つないだ指数の一覧は[BIS の説明資料](https://www.bis.org/statistics/cp/cp_long_documentation.pdf)にあります
     - measure が index は 2010 年の平均が 100、year_on_year_percent は前年同期比（%）です
-    - 実質（real）は、消費者物価の上昇を除いた値です
   en: |-
-    Residential property price indexes and year-on-year changes. Each row is one quarter for one economy.
+    Consumer price indexes and year-on-year changes. Each row is one month or one year for one economy.
 
-    - The dwellings and areas covered differ by country and period. Compare growth rates, not levels. Values also differ from OECD real house prices, which use other coverage and another deflator
-    - China covers new dwellings in 70 cities up to 2015 and existing dwellings in 70 cities from 2016. The [BIS documentation](https://www.bis.org/statistics/pp_selected_documentation.pdf) lists the coverage of each country
+    - The BIS joins series from national statistical offices and other sources. Earlier periods use proxies such as retail price indexes or indexes with limited coverage
+    - Values for India up to December 2012 are wholesale prices and can differ widely from consumer price inflation
+    - The [BIS documentation](https://www.bis.org/statistics/cp/cp_long_documentation.pdf) lists the indexes joined for each country
     - measure is index (2010 = 100) or year_on_year_percent
-    - real is deflated by consumer prices
-primary_key: [area_code, price_type, measure, frequency, period_start]
-sources: [residential-property-prices]
+primary_key: [area_code, measure, frequency, period_start]
+sources: [consumer-prices]
 columns:
   - name: area_code
     title:
@@ -45,14 +46,6 @@ columns:
       en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
     dimension: categorical
     entity: country
-  - name: price_type
-    title:
-      ja: 名目・実質
-      en: Nominal or real
-    description:
-      ja: "nominal は名目、real は消費者物価の上昇を除いた実質"
-      en: "nominal, or real after deflating by consumer prices"
-    dimension: categorical
   - name: measure
     title:
       ja: 値の種類
@@ -66,8 +59,8 @@ columns:
       ja: 周期
       en: Frequency
     description:
-      ja: "quarterly（四半期）だけ"
-      en: "Always quarterly"
+      ja: "monthly は月、annual は年"
+      en: "monthly or annual"
     dimension: categorical
   - name: period_start
     title:

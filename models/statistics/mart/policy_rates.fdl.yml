@@ -1,18 +1,23 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statistics.policy_rates
 title:
-  ja: 与信の対 GDP 比のギャップ
-  en: Credit-to-GDP gaps
+  ja: 政策金利
+  en: Central bank policy rates
 description:
   ja: |-
-    民間の非金融部門への与信の GDP 比と、その長期の傾向、傾向からの差です。1 行が 1 か国の 1 四半期末です。
+    中央銀行の政策金利です。1 行が 1 か国の 1 日か 1 か月です。
 
-    - gap は actual から trend を引いた値です。大きいほど、与信が長期の傾向より膨らんでいます
+    - どの金利を政策金利とみなすかは国と時期で違います。policy_rate_definitions で確かめてください
+    - ユーロ圏の国の値は、多くが 1998 年までです。1999 年からは area_code が XM の行を使ってください
+    - 米国は、誘導目標の幅の中央の値です
   en: |-
-    Credit to the private non-financial sector as a share of GDP, its long-run trend, and the gap between them. Each row is one end of quarter for one economy.
+    Central bank policy rates. Each row is one day or one month for one country.
 
-    - gap is actual minus trend. A higher value means credit has grown faster than its long-run trend
-primary_key: [area_code, measure, frequency, period_start]
-sources: [credit-to-gdp-gaps]
+    - Which rate counts as the policy rate differs by country and period. Check policy_rate_definitions
+    - Most euro area countries end in 1998. From 1999, use the rows where area_code is XM
+    - For the United States, the value is the midpoint of the target range
+primary_key: [area_code, frequency, period_start]
+sources: [policy-rates]
 columns:
   - name: area_code
     title:
@@ -39,21 +44,13 @@ columns:
       en: "ISO 3166-1 alpha-2 code. Empty for the euro area and other groups. AN is the former Netherlands Antilles"
     dimension: categorical
     entity: country
-  - name: measure
-    title:
-      ja: 値の種類
-      en: Measure
-    description:
-      ja: "actual は実際の比率、trend は長期の傾向、gap は actual と trend の差"
-      en: "actual ratio, long-run trend, or the gap between them"
-    dimension: categorical
   - name: frequency
     title:
       ja: 周期
       en: Frequency
     description:
-      ja: "quarterly（四半期）だけ"
-      en: "Always quarterly"
+      ja: "daily は日、monthly は月"
+      en: "daily or monthly"
     dimension: categorical
   - name: period_start
     title:
@@ -64,8 +61,5 @@ columns:
       en: "First day of the month, quarter or year"
   - name: value
     title:
-      ja: GDP 比（%）
-      en: Percent of GDP
-    description:
-      ja: "gap は % ポイント"
-      en: "gap is in percentage points"
+      ja: 政策金利（年率 %）
+      en: Policy rate (percent per year)
